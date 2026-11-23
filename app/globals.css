@@ -48,23 +48,10 @@ html {
   }
 }
 
-/* Scroll snap: when a scroll comes to rest NEAR a headline, settle it at
-   the top of the screen. "proximity", not "mandatory": most sections are
-   taller than a phone, so they still scroll freely in the middle. Off for
-   people who ask for reduced motion. */
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-snap-type: y proximity;
-  }
-}
-
+/* Anchor links land just below the header. (No scroll snapping: sections
+   are taller than the screen, so snapping yanked readers mid-read.) */
 .snap {
-  scroll-snap-align: start;
   scroll-margin-top: 28px;
-}
-
-.snap-flush {
-  scroll-snap-align: start;
 }
 
 @media (min-width: 1024px) {
