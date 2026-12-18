@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Geist, JetBrains_Mono } from "next/font/google";
+import { Archivo, JetBrains_Mono } from "next/font/google";
 import "./n2.css";
 
-// Fonts for /newtest2 only. They hang off .n2-root, so no other route sees them.
+// Display and mono fonts for /newtest2 only; they hang off .n2-root, so no other
+// route sees them. Body text reuses the Geist the root layout already loads
+// (--font-geist), which keeps one more Google Fonts request out of the build.
 const display = Archivo({ subsets: ["latin"], weight: ["600", "700"], variable: "--n2-display", display: "swap" });
-const body = Geist({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--n2-body", display: "swap" });
 const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--n2-mono", display: "swap" });
 
 export const metadata: Metadata = {
@@ -18,5 +19,5 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#060708" };
 
 export default function Newtest2Layout({ children }: LayoutProps<"/newtest2">) {
-  return <div className={`n2-root ${display.variable} ${body.variable} ${mono.variable}`}>{children}</div>;
+  return <div className={`n2-root ${display.variable} ${mono.variable}`}>{children}</div>;
 }
