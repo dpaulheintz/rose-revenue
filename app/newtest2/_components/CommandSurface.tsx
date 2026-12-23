@@ -6,9 +6,9 @@ import { useEffect, useRef, useState } from "react";
 type Run = "idle" | "run" | "done";
 
 const QUEUE = [
-  { id: "po", title: "4140 steel short before J-24648", meta: "35 ft on hand · 113 ft needed Nov 26", action: "Expedite PO-3311", done: "Approved · Sent" },
-  { id: "late", title: "J-24639 is 3 workdays late", meta: "Sandusky Grain Handling · at Surface grinder", action: "Notify Sandusky Grain", done: "Approved · Sent" },
-  { id: "lathe", title: "Lathe 2 alignment overdue", meta: "60-day check missed Nov 17", action: "Schedule Lathe 2", done: "Approved · Scheduled" },
+  { id: "po", title: "Steel runs out before the next job", meta: "35 ft on hand · 113 ft needed Nov 26", action: "Rush the order", done: "Approved · Sent" },
+  { id: "late", title: "A job is 3 days late", meta: "Sandusky Grain Handling · at the grinder", action: "Tell the customer", done: "Approved · Sent" },
+  { id: "lathe", title: "Lathe 2 is overdue for service", meta: "60-day check missed Nov 17", action: "Schedule it", done: "Approved · Scheduled" },
 ];
 
 /** Counts up from zero once, on mount. */
@@ -56,24 +56,24 @@ export default function CommandSurface() {
   const open = QUEUE.filter((q) => state[q.id] !== "done").length;
 
   return (
-    <section className="n2-surface" aria-label="Sample operating system console" data-sheen>
+    <section className="n2-surface" aria-label="Sample owner screen">
       <header className="n2-surface-head">
-        <p className="n2-mono n2-surface-title"><span className="n2-live" aria-hidden="true" />BUCKEYE PRECISION MACHINING · LIVE TELEMETRY</p>
+        <p className="n2-surface-title">Buckeye Precision Machining <span>sample shop</span></p>
         <p className="n2-mono n2-surface-sync">
-          <span>QuickBooks · {clock(724 + tick)}</span>
-          <span>Shop Floor · {clock((64 + tick) % 90)}</span>
-          <span>Inventory · {clock(131 + tick)}</span>
+          <span>QuickBooks {clock(724 + tick)} ago</span>
+          <span>Shop floor {clock((64 + tick) % 90)} ago</span>
+          <span>Stock {clock(131 + tick)} ago</span>
         </p>
       </header>
 
       <dl className="n2-kpis">
-        <div><dt>Open Orders</dt><dd className="n2-mono">{Math.round(orders)}<span>${floor.toFixed(1)}k</span></dd></div>
-        <div><dt>On-Time</dt><dd className="n2-mono">{Math.round(onTime)}%</dd></div>
-        <div><dt>Quotes</dt><dd className="n2-mono">{Math.round(quotes)}<span>${quoted.toFixed(1)}k</span></dd></div>
+        <div><dt>Open orders</dt><dd className="n2-mono">{Math.round(orders)}<span>${floor.toFixed(1)}k</span></dd></div>
+        <div><dt>On time</dt><dd className="n2-mono">{Math.round(onTime)}%</dd></div>
+        <div><dt>Quotes out</dt><dd className="n2-mono">{Math.round(quotes)}<span>${quoted.toFixed(1)}k</span></dd></div>
       </dl>
 
       <div className="n2-queue">
-        <p className="n2-queue-head">AI Exception Queue<span className="n2-mono n2-queue-count" data-clear={open === 0}>{open} OPEN</span></p>
+        <p className="n2-queue-head">Needs you today<span className="n2-mono n2-queue-count" data-clear={open === 0}>{open} left</span></p>
         <ul>
           {QUEUE.map((q) => {
             const s = state[q.id] ?? "idle";
@@ -91,7 +91,7 @@ export default function CommandSurface() {
                   </p>
                 ) : (
                   <button type="button" className="n2-act" disabled={s === "run"} onClick={() => run(q.id)}>
-                    {s === "run" ? "Running…" : q.action}
+                    {s === "run" ? "Working…" : q.action}
                   </button>
                 )}
                 <span className="n2-queue-bar" aria-hidden="true" />
@@ -102,8 +102,8 @@ export default function CommandSurface() {
       </div>
 
       <footer className="n2-surface-foot">
-        <p className="n2-mono">SAMPLE BUILD · /BUCKEYE · ILLUSTRATIVE DATA</p>
-        <Link href="/buckeye">Open the full OS →</Link>
+        <p>A sample shop with made-up numbers.</p>
+        <Link href="/buckeye">Open the full example →</Link>
       </footer>
     </section>
   );

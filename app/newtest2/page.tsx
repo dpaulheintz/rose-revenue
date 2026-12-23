@@ -1,126 +1,154 @@
 import Link from "next/link";
+import HeroArt from "@/components/HeroArt";
 import Booking from "./_components/Booking";
 import BuckeyeShowcase from "./_components/BuckeyeShowcase";
 import ChaosStage from "./_components/ChaosStage";
 import CommandSurface from "./_components/CommandSurface";
 import Effects from "./_components/Effects";
 import Faq from "./_components/Faq";
-import HeroCanvas from "./_components/HeroCanvas";
-import ProcessRail from "./_components/ProcessRail";
+import Logo from "./_components/Logo";
 
-const TRUST = [
-  ["100% Code Ownership", "Your GitHub"],
-  ["Keep QuickBooks & Your POS", "We connect them"],
-  ["Zero People Replaced", "Built to back your team"],
+const TEN = [
+  "Tells customers where their order is",
+  "Chases the invoices that are late",
+  "Reorders supplies before you run out",
+  "Writes the first draft of every quote",
+  "Adds up the week\u2019s numbers",
+  "Keeps the schedule straight",
+  "Follows up after every job",
+  "Keeps QuickBooks matched up",
+  "Flags the jobs running late",
+  "Reminds you when equipment is due",
+] as const;
+
+const STEPS = [
+  ["A 15-minute call", "Free. No pitch. An honest answer on whether we can help."],
+  ["A good look at how you work", "Two to three weeks. It ends with one fixed price."],
+  ["We build it", "You\u2019re in the room. The first tools are ready in weeks."],
+  ["It\u2019s yours", "Your tools and your data, with your team trained on all of it."],
+] as const;
+
+const PROMISES = [
+  ["You own it.", "The tools and the data are yours to keep."],
+  ["Keep what works.", "QuickBooks and your register stay. We connect them."],
+  ["Nobody loses a job.", "The busywork goes away. Your people stay."],
 ] as const;
 
 export default function Newtest2Home() {
   return (
     <>
+      <HeroArt />
       <Effects />
-      <header className="n2-nav">
-        <div className="n2-wrap n2-nav-row">
-          <Link href="/newtest2" className="n2-brand">
-            ROSE REVENUE
-            <span className="n2-mono n2-brand-tag"><span className="n2-live" aria-hidden="true" />COLUMBUS, OH</span>
-          </Link>
-          <nav aria-label="Sections" className="n2-nav-links">
-            <a href="#shift">The Shift</a>
-            <a href="#buckeye">Buckeye OS</a>
-            <a href="#process">Process</a>
-          </nav>
-          <a href="#book" className="n2-btn n2-btn-nav" data-magnetic>Book 15-Min Call</a>
-        </div>
-      </header>
 
       <main id="main">
-        {/* Act 1 · Hero */}
         <section className="n2-hero" aria-labelledby="n2-h1">
-          <HeroCanvas />
-          <div className="n2-hero-bloom" aria-hidden="true" />
-          <div className="n2-wrap n2-hero-grid">
-            <div className="n2-hero-copy">
-              <p className="n2-mono n2-tag n2-rise">APPLIED AI · CUSTOM OPERATING SYSTEMS</p>
-              <h1 id="n2-h1" className="n2-h1 n2-rise n2-rise-1">Own your entire operating system.</h1>
-              <p className="n2-sub n2-rise n2-rise-2">
-                We replace 12 rented SaaS apps with one custom, AI-native ERP built around how your business actually runs, with your code in your GitHub and your data 100% yours.
-              </p>
-              <div className="n2-actions n2-rise n2-rise-3">
-                <a href="#book" className="n2-btn n2-btn-hot" data-magnetic>Book a 15-min call</a>
-                <Link href="/buckeye" className="n2-btn n2-btn-dark" data-sheen>Explore live /buckeye OS →</Link>
+          <div className="n2-wrap">
+            <header className="n2-top">
+              <Link href="/newtest2" aria-label="Rose Revenue"><Logo /></Link>
+              <nav aria-label="Sections" className="n2-top-links">
+                <a href="#sample">See a sample</a>
+                <a href="#how">How it works</a>
+              </nav>
+            </header>
+
+            <div className="n2-hero-grid">
+              <div>
+                <h1 id="n2-h1" className="n2-h1">Your tools, <i>your data.</i></h1>
+                <p className="n2-lede">
+                  Bring us on like one new hire and get the work of ten. We build one custom tool for your business, with your customers, jobs and numbers in one place. It fits how you already work, and it&rsquo;s yours.
+                </p>
+                <div className="n2-actions">
+                  <a href="#book" className="n2-btn">Book a free 15-minute call</a>
+                  <a href="#sample" className="n2-link">See a sample we built</a>
+                </div>
               </div>
-            </div>
-            <div className="n2-stage n2-rise n2-rise-3">
               <CommandSurface />
             </div>
           </div>
         </section>
 
-        {/* Act 2 · Chaos to one OS */}
         <ChaosStage />
 
-        {/* Act 3 · Buckeye OS */}
-        <section id="buckeye" className="n2-section" aria-labelledby="n2-buckeye-title">
+        <section id="sample" className="n2-section" aria-labelledby="n2-sample-title">
           <div className="n2-wrap">
             <div className="n2-head" data-reveal>
-              <p className="n2-mono n2-tag">BUCKEYE OS · SAMPLE BUILD</p>
-              <h2 id="n2-buckeye-title" className="n2-h2">Built for real operators.</h2>
-              <p className="n2-sub">See a live 35-person manufacturing OS running quoting, shop floor, inventory risk, and QuickBooks in one view.</p>
+              <h2 id="n2-sample-title" className="n2-h2">Here&rsquo;s one we built to show you.</h2>
+              <p className="n2-sub">A made-up machine shop with 35 people. Quotes, jobs, stock and QuickBooks, all on one screen. Try it.</p>
             </div>
             <BuckeyeShowcase />
-            <div className="n2-center" data-reveal>
-              <Link href="/buckeye" className="n2-btn n2-btn-hot" data-magnetic>Launch Full Interactive /buckeye Demo →</Link>
-            </div>
+            <p className="n2-after" data-reveal><Link href="/buckeye" className="n2-btn">Open the full example</Link></p>
           </div>
         </section>
 
-        {/* Act 4 · Process + guarantees */}
-        <section id="process" className="n2-section" aria-labelledby="n2-process-title">
-          <div className="n2-wrap">
-            <div className="n2-head" data-reveal>
-              <p className="n2-mono n2-tag">PROCESS · 04 STEPS</p>
-              <h2 id="n2-process-title" className="n2-h2">Call. Audit. Build. Yours.</h2>
+        <div className="n2-plum">
+          <section className="n2-section" aria-labelledby="n2-ten-title">
+            <div className="n2-wrap n2-split">
+              <div className="n2-head" data-reveal>
+                <h2 id="n2-ten-title" className="n2-h2">One hire. <i>The work of ten.</i></h2>
+                <p className="n2-sub">You bring us on the way you would one good employee. What you get is a tool that takes the busywork off ten desks, so your people can do the work only they can do.</p>
+              </div>
+              <div data-reveal>
+                <ol className="n2-ten">
+                  {TEN.map((job) => <li key={job}>{job}</li>)}
+                </ol>
+                <p className="n2-note">Your list will be your own. Nothing goes out to a customer until one of your people says yes.</p>
+              </div>
             </div>
-            <div data-reveal><ProcessRail /></div>
-            <ul className="n2-trust" data-reveal>
-              {TRUST.map(([line, sub]) => (
-                <li key={line}>
-                  <p className="n2-trust-line">{line}</p>
-                  <p className="n2-mono">{sub}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
+          </section>
 
-        {/* Act 5 · FAQ + close */}
-        <section className="n2-section" aria-labelledby="n2-faq-title">
-          <div className="n2-wrap n2-faq-grid">
-            <div className="n2-head" data-reveal>
-              <p className="n2-mono n2-tag">STRAIGHT ANSWERS · 06</p>
-              <h2 id="n2-faq-title" className="n2-h2">No fine print.</h2>
+          <section id="how" className="n2-section" aria-labelledby="n2-how-title">
+            <div className="n2-wrap">
+              <div className="n2-head" data-reveal>
+                <h2 id="n2-how-title" className="n2-h2">How it works.</h2>
+              </div>
+              <ol className="n2-steps" data-reveal>
+                {STEPS.map(([title, line]) => (
+                  <li key={title}>
+                    <h3>{title}</h3>
+                    <p>{line}</p>
+                  </li>
+                ))}
+              </ol>
+              <ul className="n2-promises" data-reveal>
+                {PROMISES.map(([line, sub]) => (
+                  <li key={line}>
+                    <p>{line}</p>
+                    <p>{sub}</p>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <div data-reveal><Faq /></div>
-          </div>
-        </section>
+          </section>
+
+          <section className="n2-section" aria-labelledby="n2-faq-title">
+            <div className="n2-wrap n2-split">
+              <div className="n2-head" data-reveal>
+                <h2 id="n2-faq-title" className="n2-h2">Straight answers.</h2>
+              </div>
+              <div data-reveal><Faq /></div>
+            </div>
+          </section>
+        </div>
 
         <section id="book" className="n2-close" aria-labelledby="n2-close-title">
-          <div className="n2-close-glow" aria-hidden="true" />
-          <div className="n2-wrap">
-            <div className="n2-close-head" data-reveal>
-              <h2 id="n2-close-title" className="n2-h1 n2-h1-close">Stop renting software built for somebody else.</h2>
-              <p className="n2-sign">Paul Heintzman · Founder, Rose Revenue · Columbus, Ohio — I&apos;d rather sit across your table than pitch over a slide deck.</p>
-              <a href="#calendar" className="n2-btn n2-btn-hot n2-btn-lg" data-magnetic>Book Your Free 15-Minute Call</a>
+          <div className="band band-plum-to-sky" aria-hidden="true" />
+          <div className="n2-close-body">
+            <div className="n2-wrap">
+              <div className="n2-head" data-reveal>
+                <h2 id="n2-close-title" className="n2-h2">Tell us what&rsquo;s slowing you down.</h2>
+                <p className="n2-sub">Fifteen minutes with Paul Heintzman, who runs Rose Revenue out of Columbus, Ohio. It&rsquo;s free, and you&rsquo;ll get an honest answer on whether we can help.</p>
+              </div>
+              <div data-reveal><Booking /></div>
             </div>
-            <div data-reveal><Booking /></div>
           </div>
         </section>
       </main>
 
       <footer className="n2-footer">
         <div className="n2-wrap n2-footer-row">
-          <p>Rose Revenue · Columbus, OH</p>
-          <Link href="/buckeye" className="n2-mono">/buckeye →</Link>
+          <Logo size="md" />
+          <p>Columbus, Ohio</p>
+          <Link href="/buckeye">See the sample shop</Link>
         </div>
       </footer>
     </>

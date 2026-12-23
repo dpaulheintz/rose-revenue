@@ -3,20 +3,20 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 
-const TABS = ["Owner Pulse", "Live Floor & Late Jobs", "AI Shortage Radar"] as const;
+const TABS = ["Owner view", "Jobs running late", "Running short"] as const;
 
 const PULSE = [
-  { label: "Collected this month", value: "$254.1k", tone: "amber", points: [18, 22, 20, 27, 25, 31, 30, 36, 34, 41, 44, 48] },
+  { label: "Collected this month", value: "$254.1k", tone: "paper", points: [18, 22, 20, 27, 25, 31, 30, 36, 34, 41, 44, 48] },
   { label: "On the floor", value: "$255.3k", tone: "rose", points: [30, 28, 33, 31, 36, 35, 40, 38, 43, 41, 45, 47] },
-  { label: "Scrap rate", value: "0.4%", tone: "amber", points: [40, 36, 38, 31, 33, 27, 29, 22, 24, 18, 16, 14] },
+  { label: "Scrap rate", value: "0.4%", tone: "paper", points: [40, 36, 38, 31, 33, 27, 29, 22, 24, 18, 16, 14] },
 ];
 const STAGES = ["Cut", "Grind", "Deburr", "Ship"];
 const JOBS = [
-  { id: "J-24639", customer: "Sandusky Grain", at: 1, note: "3 workdays late" },
-  { id: "J-24640", customer: "Clearfork Clutch", at: 3, note: "2 workdays late" },
-  { id: "J-24641", customer: "Corn Belt Hydraulics", at: 2, note: "2 workdays late" },
+  { id: "J-24639", customer: "Sandusky Grain", at: 1, note: "3 days late" },
+  { id: "J-24640", customer: "Clearfork Clutch", at: 3, note: "2 days late" },
+  { id: "J-24641", customer: "Corn Belt Hydraulics", at: 2, note: "2 days late" },
 ];
-const SYNC = ["QuickBooks", "Shop Floor", "Quoting", "Inventory"];
+const SYNC = ["QuickBooks", "Shop floor", "Quotes", "Stock"];
 
 function Spark({ points }: { points: number[] }) {
   const step = 120 / (points.length - 1);
@@ -71,11 +71,10 @@ export default function BuckeyeShowcase() {
 
   return (
     <div className="n2-device" data-reveal>
-      <div className="n2-device-bezel" aria-hidden="true"><span /></div>
       <div className="n2-screen">
         <div className="n2-screen-bar">
-          <p className="n2-mono"><span className="n2-live" aria-hidden="true" />BUCKEYE PRECISION MACHINING · 35 PEOPLE</p>
-          <div ref={list} role="tablist" aria-label="Showcase mode" className="n2-tabs" onKeyDown={onKey}>
+          <p className="n2-screen-title">Buckeye Precision Machining <span>35 people</span></p>
+          <div ref={list} role="tablist" aria-label="What to look at" className="n2-tabs" onKeyDown={onKey}>
             <span ref={pill} className="n2-tab-pill" aria-hidden="true" />
             {TABS.map((t, i) => (
               <button key={t} type="button" role="tab" id={`${id}-t${i}`} aria-controls={`${id}-p`} aria-selected={tab === i} tabIndex={tab === i ? 0 : -1} onClick={() => setTab(i)} className="n2-tab">{t}</button>
@@ -96,7 +95,8 @@ export default function BuckeyeShowcase() {
                 ))}
               </div>
               <ul className="n2-sync">
-                {SYNC.map((s) => <li key={s} className="n2-mono"><span className="n2-live" aria-hidden="true" />{s}</li>)}
+                <li>Pulls from</li>
+                {SYNC.map((s) => <li key={s}>{s}</li>)}
               </ul>
             </>
           ) : null}
@@ -122,7 +122,7 @@ export default function BuckeyeShowcase() {
             <div className="n2-radar" data-sim={sim}>
               <div className="n2-radar-head">
                 <p className="n2-radar-title">4140 steel round, 3 in</p>
-                <p className="n2-mono">J-24648 · PO-3311</p>
+                <p className="n2-mono">Order PO-3311</p>
               </div>
               <div className="n2-stock" role="img" aria-label="35 feet on hand against 113 feet needed">
                 <span className="n2-stock-have" />
@@ -131,17 +131,17 @@ export default function BuckeyeShowcase() {
               </div>
               <div className="n2-days" aria-hidden="true">
                 <span className="n2-days-gap" />
-                <span className="n2-days-need"><i />NEED · NOV 26</span>
-                <span className="n2-days-po"><i />PO-3311 · {sim === "done" ? "NOV 24" : "DEC 2"}</span>
+                <span className="n2-days-need"><i />Needed Nov 26</span>
+                <span className="n2-days-po"><i />Arrives {sim === "done" ? "Nov 24" : "Dec 2"}</span>
               </div>
               <div className="n2-radar-foot">
-                <p className="n2-mono" role="status">
-                  {sim === "done" ? "SIMULATED · Expedite drafted. Approved by a person. Sent." : sim === "run" ? "Drafting expedite request…" : "6 days exposed. PO-3311 arrives Dec 2."}
+                <p role="status">
+                  {sim === "done" ? "Practice run: rush request written, approved by a person, sent." : sim === "run" ? "Writing the rush request…" : "The steel shows up 6 days too late."}
                 </p>
                 {sim === "done" ? (
-                  <button type="button" className="n2-act" onClick={() => setSim("idle")}>Reset</button>
+                  <button type="button" className="n2-act" onClick={() => setSim("idle")}>Start over</button>
                 ) : (
-                  <button type="button" className="n2-act n2-act-hot" disabled={sim === "run"} onClick={simulate}>Simulate AI Expedite</button>
+                  <button type="button" className="n2-act n2-act-hot" disabled={sim === "run"} onClick={simulate}>Try it: rush the order</button>
                 )}
               </div>
             </div>
@@ -149,8 +149,8 @@ export default function BuckeyeShowcase() {
         </div>
 
         <div className="n2-screen-foot">
-          <p className="n2-mono">SAMPLE COMPANY · ILLUSTRATIVE DATA · /BUCKEYE</p>
-          <Link href="/buckeye">Open →</Link>
+          <p>A sample shop with made-up numbers.</p>
+          <Link href="/buckeye">Open it →</Link>
         </div>
       </div>
     </div>

@@ -4,18 +4,17 @@ import { useEffect, useRef, useState } from "react";
 
 // name, example monthly price, the module it folds into
 const TILES = [
-  ["CRM", 50, 0], ["Invoicing", 35, 2], ["Scheduling", 20, 1], ["Project Boards", 30, 1],
-  ["Reporting", 60, 2], ["Email", 40, 0], ["Chat", 25, 3], ["Forms", 25, 3],
-  ["Files", 20, 2], ["E-Sign", 25, 0], ["Web", 30, 3], ["Time", 25, 1],
+  ["Customers", 50, 0], ["Invoicing", 35, 2], ["Scheduling", 20, 1], ["Job boards", 30, 1],
+  ["Reports", 60, 2], ["Email", 40, 0], ["Team chat", 25, 3], ["Forms", 25, 3],
+  ["Files", 20, 2], ["Signatures", 25, 0], ["Website", 30, 3], ["Timesheets", 25, 1],
 ] as const;
 const MODULES = [
-  ["Revenue", "Quotes · CRM · Follow-up"],
-  ["Floor & Jobs", "Schedule · Travelers · Time"],
-  ["Cash & Inventory", "Invoices · Stock · QuickBooks"],
-  ["AI Agents", "Drafts · Alerts · Human-approved"],
+  ["Sales", "Quotes, customers, follow-up"],
+  ["Jobs", "Schedule, crews, hours"],
+  ["Money & stock", "Invoices, supplies, QuickBooks"],
+  ["Helpers", "Drafts and reminders you approve"],
 ] as const;
-const HEADS = ["12 Logins. Zero Connection.", "One System. Zero Double-Entry.", "Yours Forever."];
-const SECONDS_PER_MONTH = 2629800;
+const HEADS = ["Twelve logins. Nothing connects.", "One place. Nothing typed twice.", "Built for you. Yours to keep."];
 
 const clamp = (v: number) => Math.max(0, Math.min(1, v));
 const seg = (p: number, a: number, b: number) => clamp((p - a) / (b - a));
@@ -45,9 +44,7 @@ export default function ChaosStage() {
   const badge = useRef<HTMLParagraphElement>(null);
   const counter = useRef<HTMLDivElement>(null);
   const total = useRef<HTMLSpanElement>(null);
-  const since = useRef<HTMLSpanElement>(null);
   const meter = useRef<HTMLSpanElement>(null);
-  const phase = useRef<HTMLSpanElement>(null);
   const target = useRef(monthly);
 
   useEffect(() => {
@@ -163,14 +160,12 @@ export default function ChaosStage() {
       const goal = target.current * 36;
       shown = Math.abs(goal - shown) < 1 || reduce ? goal : shown + (goal - shown) * 0.16;
       if (total.current) total.current.textContent = `$${Math.round(shown).toLocaleString("en-US")}`;
-      if (since.current) since.current.textContent = `$${((target.current / SECONDS_PER_MONTH) * ((now - t0) / 1000)).toFixed(4)}`;
       if (meter.current) meter.current.style.transform = `scaleX(${ps.toFixed(4)})`;
 
       const ph = ps < 0.34 ? "1" : ps < 0.77 ? "2" : "3";
       if (ph !== lastPhase) {
         lastPhase = ph;
         stageEl.dataset.phase = ph;
-        if (phase.current) phase.current.textContent = `0${ph} / 03`;
       }
     };
 
@@ -207,9 +202,7 @@ export default function ChaosStage() {
   return (
     <div ref={wrap} className="n2-shift" id="shift">
       <div ref={stage} className="n2-shift-stage" data-phase="1">
-        <div className="n2-shift-glow" aria-hidden="true" />
         <div className="n2-shift-heads">
-          <p className="n2-mono n2-tag">THE SHIFT</p>
           <div className="n2-shift-head-stack">
             <h2 ref={(el) => { heads.current[0] = el; }} className="n2-h2">{HEADS[0]}</h2>
             <p ref={(el) => { heads.current[1] = el; }} className="n2-h2">{HEADS[1]}</p>
@@ -223,10 +216,10 @@ export default function ChaosStage() {
         </svg>
 
         <div ref={counter} className="n2-bleed" aria-live="polite">
-          <p className="n2-mono n2-bleed-label">RENTED SOFTWARE BLEED · 3 YEARS</p>
+          <p className="n2-bleed-label">What the pile costs over 3 years</p>
           <p className="n2-mono n2-bleed-total"><span ref={total}>${(monthly * 36).toLocaleString("en-US")}</span></p>
-          <p className="n2-mono n2-bleed-sub">{kept} apps · ${monthly}/mo · <span ref={since}>$0.0000</span> since you landed</p>
-          <p className="n2-bleed-hint">Tap a tile to cut it. Example prices.</p>
+          <p className="n2-bleed-sub">{kept} apps, ${monthly} a month.</p>
+          <p className="n2-bleed-hint">Tap an app to drop it. Example prices.</p>
         </div>
 
         {TILES.map(([name, price], i) => (
@@ -245,16 +238,15 @@ export default function ChaosStage() {
 
         {MODULES.map(([name, sub], j) => (
           <div key={name} ref={(el) => { mods.current[j] = el; }} className="n2-module">
-            <p className="n2-mono">M{j + 1}</p>
             <p className="n2-module-name">{name}</p>
             <p className="n2-module-sub">{sub}</p>
           </div>
         ))}
 
-        <div ref={core} className="n2-core" aria-hidden="true"><span className="n2-mono">COMPANY OS</span></div>
-        <p ref={badge} className="n2-mono n2-core-badge"><span className="n2-live" aria-hidden="true" />YOUR GITHUB · YOUR DATA · ZERO LOCK-IN</p>
+        <div ref={core} className="n2-core" aria-hidden="true"><span>Your business, in one place</span></div>
+        <p ref={badge} className="n2-core-badge">Your tools. Your data. Yours to keep.</p>
 
-        <p className="n2-mono n2-shift-hud" aria-hidden="true"><span ref={phase}>01 / 03</span><span className="n2-shift-meter"><span ref={meter} /></span>SCROLL</p>
+        <p className="n2-shift-hud" aria-hidden="true"><span className="n2-shift-meter"><span ref={meter} /></span></p>
       </div>
     </div>
   );

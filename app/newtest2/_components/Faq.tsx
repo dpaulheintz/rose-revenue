@@ -3,12 +3,12 @@
 import { useId, useState } from "react";
 
 const QA = [
-  ["What does it cost?", "The audit ends with one fixed quote. No hourly meter."],
-  ["Who owns it if we part ways?", "You do. Code in your GitHub, data yours, clean exit anytime."],
-  ["Is my data safe?", "Yes. A written data and AI policy comes before any build."],
-  ["Are you replacing my people?", "No. We cut the double-entry so your team does the real work."],
-  ["We're not technical. Problem?", "No. I build it in plain English, across the table from your team."],
-  ["Do we keep QuickBooks or our POS?", "Yes. I connect what you keep and cut what you don't."],
+  ["What does it cost?", "One fixed price, agreed before we build. No hourly meter."],
+  ["Who owns it?", "You do. The tools and the data are yours, and they go with you if we part ways."],
+  ["Is my data safe?", "Yes. We put the rules in writing before any work starts."],
+  ["Are you replacing my people?", "No. The busywork goes away. Your people stay."],
+  ["We're not technical. Is that a problem?", "No. I sit with your team and build it in plain English."],
+  ["Do we keep QuickBooks and our register?", "Yes. I connect what you keep and drop what you don't need."],
 ] as const;
 
 export default function Faq() {
@@ -22,7 +22,6 @@ export default function Faq() {
           <div key={q} className="n2-faq-item" data-open={isOpen}>
             <h3>
               <button type="button" id={`${id}-q${i}`} aria-expanded={isOpen} aria-controls={`${id}-a${i}`} onClick={() => setOpen(isOpen ? null : i)} className="n2-faq-q">
-                <span className="n2-mono">0{i + 1}</span>
                 <span>{q}</span>
                 <span className="n2-faq-mark" aria-hidden="true" />
               </button>

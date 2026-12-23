@@ -16,8 +16,9 @@ const Cal = dynamic(
       theme: "dark",
       layout: "month_view",
       cssVarsPerTheme: {
-        dark: { "cal-brand": "#E5483B", "cal-brand-emphasis": "#E5483B", "cal-brand-text": "#0A0506", "cal-bg": "#0D0F11", "cal-bg-emphasis": "#14171A", "cal-bg-muted": "#14171A", "cal-border": "#24282C", "cal-border-emphasis": "#30353A", "cal-text": "#F4F5F6", "cal-text-emphasis": "#FFFFFF", "cal-text-muted": "#9A9EA3" },
-        light: { "cal-brand": "#E5483B", "cal-brand-text": "#0A0506" },
+        // The live site's palette (app/globals.css), so the calendar looks the same here.
+        dark: { "cal-brand": "#fc5f60", "cal-brand-emphasis": "#fc5f60", "cal-brand-text": "#020d02", "cal-bg": "#020d02", "cal-bg-emphasis": "#17242d", "cal-bg-muted": "#17242d", "cal-border": "#243825", "cal-border-emphasis": "#243825", "cal-text": "#f2e4dd", "cal-text-emphasis": "#f2e4dd", "cal-text-muted": "#b7a7a3" },
+        light: { "cal-brand": "#fc5f60", "cal-brand-text": "#020d02" },
       },
     });
     return mod.default;
@@ -46,12 +47,12 @@ export default function Booking() {
   }, [load]);
 
   return (
-    <div id="calendar" className="n2-booking" data-sheen>
+    <div id="calendar" className="n2-booking">
       <div ref={slot} className="n2-booking-slot">
         {load ? (
           <Cal namespace={NAMESPACE} calLink={CAL_LINK} style={{ width: "100%", height: "100%", minHeight: "640px", overflow: "auto" }} config={{ layout: "month_view", theme: "dark" }} />
         ) : (
-          <p className="n2-mono">LOADING CALENDAR</p>
+          <p>Loading the calendar…</p>
         )}
       </div>
       <p className="n2-booking-alt">
