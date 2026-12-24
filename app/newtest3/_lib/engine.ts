@@ -79,6 +79,35 @@ export function startStory(root: HTMLElement): () => void {
   const formTop = one("[data-form-top]");
 
   const sky = createSky(canvas);
+
+  /*
+   * The camera zooms the artwork 15x. Scale the <img> itself and Chrome redraws
+   * it at 15x, runs out of graphics memory and leaves black holes on the way
+   * back up. A canvas is one fixed texture, so zooming it costs nothing.
+   */
+  const artImg = art.querySelector("img") as HTMLImageElement;
+  let film: HTMLCanvasElement | null = null;
+  const placeFilm = () => {
+    if (film) film.style.cssText = `position:absolute;left:${artBox.x}px;top:${artBox.y}px;width:${ART.w * artBox.k}px;height:${ART.h * artBox.k}px`;
+  };
+  const makeFilm = async () => {
+    const copy = new Image();
+    copy.src = artImg.currentSrc || artImg.src;
+    await copy.decode();
+    const bitmap = await createImageBitmap(copy);
+    if (dead) return bitmap.close();
+    const c = document.createElement("canvas");
+    c.width = bitmap.width;
+    c.height = bitmap.height;
+    const ctx = c.getContext("bitmaprenderer");
+    if (!ctx) return;
+    ctx.transferFromImageBitmap(bitmap);
+    film = c;
+    placeFilm();
+    art.append(c);
+    artImg.style.visibility = "hidden";
+    onScroll();
+  };
   const coarse = window.matchMedia("(pointer: coarse)").matches;
 
   let W = 0, H = 0, L = 0, wide = false;
@@ -109,6 +138,8 @@ export function startStory(root: HTMLElement): () => void {
 
     const k = Math.max(W / ART.w, L / ART.h);
     artBox = { k, x: (W - ART.w * k) * (wide ? 0.5 : 0.4), y: (L - ART.h * k) * 0.5 };
+
+    placeFilm();
 
     // The road, as [document y, x] knots with smooth bends between them.
     const mid = W / 2;
@@ -209,7 +240,7 @@ export function startStory(root: HTMLElement): () => void {
       const crest: Pt = [artBox.x + ART_ROAD[0][0] * artBox.k, artBox.y + ART_ROAD[0][1] * artBox.k];
       const go = smooth(seg(p1, 0, 0.5));
       const chunky = z > 1.7 ? "pixelated" : "";
-      if (art.style.imageRendering !== chunky) art.style.imageRendering = chunky;
+      if (film && film.style.imageRendering !== chunky) film.style.imageRendering = chunky;
       const fx = lerp(crest[0], W / 2, go), fy = lerp(crest[1], H * 0.45, go);
       put(art, move(fx - crest[0] * z, fy - crest[1] * z, ` scale(${z.toFixed(4)})`));
       put(heroCopy, move(0, -p1 * H * 0.55), 1 - seg(p1, 0.12, 0.27));
@@ -501,9 +532,13 @@ export function startStory(root: HTMLElement): () => void {
   window.addEventListener("scroll", onScroll, { passive: true });
   document.addEventListener("visibilitychange", onVisible);
   frame(performance.now());
+  // If the copy fails, the plain image still zooms.
+  makeFilm().catch(() => {});
 
   return () => {
     dead = true;
+    film?.remove();
+    artImg.style.visibility = "";
     cancelAnimationFrame(raf);
     ro.disconnect();
     window.removeEventListener("scroll", onScroll);
