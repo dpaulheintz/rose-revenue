@@ -31,7 +31,7 @@ const SYSTEMS = [
 
 export default function Proof() {
   return (
-    <section className="n2-proof" data-glow="1.05,0.3,0.55,0.34,0.8;-0.05,0.78,0.5,0.36,0.75" data-glow-wide="0.98,0.16,0.34,0.4,0.8;0.02,0.9,0.36,0.44,0.85" aria-labelledby="n2-proof-h">
+    <section className="n2-proof" data-glow="1.1,0.36,0.45,0.3,0.8;-0.05,0.78,0.5,0.36,0.75" data-glow-wide="1.0,0.24,0.34,0.4,0.8;0.02,0.9,0.36,0.44,0.85" aria-labelledby="n2-proof-h">
       <div className="n2-wrap">
         <h2 id="n2-proof-h" className="n2-h2" data-rise>Built for real businesses. In use now.</h2>
         <div className="n2-systems">

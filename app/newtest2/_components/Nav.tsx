@@ -2,7 +2,7 @@
 
 import { type ReactNode, useEffect, useRef, useState } from "react";
 
-const LINKS = [["#build", "What I build"], ["#industries", "Industries"], ["#how", "How it works"]] as const;
+const LINKS = [["#work", "What I build"], ["#industries", "Industries"], ["#how", "How it works"]] as const;
 
 export default function Nav({ logo }: { logo: ReactNode }) {
   const [open, setOpen] = useState(false);

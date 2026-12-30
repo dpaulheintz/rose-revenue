@@ -1,4 +1,3 @@
-import Build from "./_components/Build";
 import How from "./_components/How";
 import Industries from "./_components/Industries";
 import Logo from "./_components/Logo";
@@ -44,7 +43,6 @@ export default function Newtest2() {
           </div>
         </section>
         <Tour />
-        <Build />
         <Proof />
         <Savings />
         <i className="n2-edge" aria-hidden="true" />

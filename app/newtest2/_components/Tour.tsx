@@ -181,7 +181,7 @@ const STOPS: [PxName, string, string, string, ReactNode][] = [
 export default function Tour() {
   return (
     <section id="work" className="n2-tour" data-tour aria-labelledby="n2-tour-h">
-      <div className="n2-stage" data-stage data-glow="0,1,0.5,0.3,0.8;1,0.12,0.45,0.22,0.6">
+      <div className="n2-stage" data-stage data-glow="0,0.8,0.5,0.24,0.8;1,0.12,0.45,0.22,0.6">
         <div className="n2-panel" data-panel>
           <i className="n2-back" data-back aria-hidden="true" />
           <h2 id="n2-tour-h" className="n2-sr">An example system</h2>

@@ -178,6 +178,8 @@ export function startPage(root: HTMLElement): () => void {
     if (inTour) {
       drawTour(clamp((u - LEAD) / STEP, 0, END + 0.65));
       const pinned = tourTop - y > 0 ? tourTop - y : Math.min(0, tourTop + tourRun - y);
+      // Gone by the time the next section's words arrive.
+      wave.amp *= 1 - seg(y - tourTop - tourRun, 0, H * 0.3);
       wave.x = W / 2;
       wave.y = pinned + H * 0.55;
     }
