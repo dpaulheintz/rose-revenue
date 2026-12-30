@@ -1,7 +1,6 @@
 import Build from "./_components/Build";
 import How from "./_components/How";
 import Industries from "./_components/Industries";
-import Job from "./_components/Job";
 import Logo from "./_components/Logo";
 import Motion from "./_components/Motion";
 import Nav from "./_components/Nav";
@@ -9,6 +8,7 @@ import Proof from "./_components/Proof";
 import Px from "./_components/Px";
 import Savings from "./_components/Savings";
 import Talk from "./_components/Talk";
+import Tour from "./_components/Tour";
 
 const CARE = ["missed follow-ups", "late invoices", "double entry", "messy schedules", "too many logins"];
 const CHECKS = ["Free 15-minute call", "One fixed price", "You own it"];
@@ -43,7 +43,7 @@ export default function Newtest2() {
             </ul>
           </div>
         </section>
-        <Job />
+        <Tour />
         <Build />
         <Proof />
         <Savings />
