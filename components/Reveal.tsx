@@ -33,6 +33,7 @@ export default function Reveal({
     ).matches;
 
     if (prefersReduced || typeof IntersectionObserver === "undefined") {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- runs once, before the reveal
       setVisible(true);
       return;
     }

@@ -42,3 +42,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# private CRM source files: real contact details, never commit
+/crm-private/
+
+# supabase cli
+supabase/.temp
+supabase/.branches
