@@ -10,15 +10,22 @@ export const alt = "Concept demo by Rose Revenue";
 export const dynamicParams = false;
 export const generateStaticParams = () => demoSlugs.map((slug) => ({ slug }));
 
-/** The headline font as TTF (satori can't read woff2). Falls back to the default font if offline. */
+/** The headline font as TTF (satori can't read woff2). Three tries, then the default font: a Google hiccup must never fail the build. */
 async function loadFont(family: string, weight: number) {
-  try {
-    const css = await (await fetch(`https://fonts.googleapis.com/css2?family=${family.replace(/ /g, "+")}:wght@${weight}`)).text();
-    const url = css.match(/src: url\((.+?)\) format\('(?:truetype|opentype)'\)/)?.[1];
-    return url ? await (await fetch(url)).arrayBuffer() : null;
-  } catch {
-    return null;
+  for (let tries = 0; tries < 3; tries++) {
+    try {
+      const signal = AbortSignal.timeout(8000);
+      const css = await (await fetch(`https://fonts.googleapis.com/css2?family=${family.replace(/ /g, "+")}:wght@${weight}`, { signal })).text();
+      const url = css.match(/src: url\((.+?)\) format\('(?:truetype|opentype)'\)/)?.[1];
+      const file = url ? await (await fetch(url, { signal })).arrayBuffer() : null;
+      // An error page isn't a font: check the file's own signature.
+      if (file && file.byteLength > 4 && [0x00010000, 0x4f54544f].includes(new DataView(file).getUint32(0))) return file;
+    } catch {
+      // Try again.
+    }
   }
+  console.warn(`Share picture: couldn't download ${family}, using the default font.`);
+  return null;
 }
 
 const MARKS: Record<string, string> = {
@@ -33,7 +40,8 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const { og } = getMeta(slug)!;
   const font = og.font ? await loadFont(og.font.family, og.font.weight) : null;
   const logo = og.logo ? `data:image/png;base64,${(await readFile(join(process.cwd(), "public", og.logo))).toString("base64")}` : null;
-  const display = font ? og.font!.family : undefined;
+  // Left out entirely without a font: satori crashes on fontFamily: undefined.
+  const display = font ? { fontFamily: og.font!.family } : {};
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "64px 72px", background: og.bg, color: og.fg, borderBottom: `14px solid ${og.accent}` }}>
@@ -44,12 +52,12 @@ export default async function Image({ params }: { params: Promise<{ slug: string
             <svg viewBox="0 0 32 33" width={92} height={92}><path d={MARKS[og.mark ?? "grass"]} fill={og.accent} fillRule="evenodd" /></svg>
           )}
           <div style={{ display: "flex", flexDirection: "column" }}>
-            <div style={{ fontSize: 38, fontFamily: display, display: "flex" }}>{cfg.company.name}</div>
+            <div style={{ fontSize: 38, ...display, display: "flex" }}>{cfg.company.name}</div>
             <div style={{ fontSize: 24, opacity: 0.75, display: "flex" }}>{cfg.company.place}</div>
           </div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-          <div style={{ fontSize: 76, lineHeight: 1.08, fontFamily: display, letterSpacing: "-0.01em", display: "flex", maxWidth: 1040 }}>{og.headline}</div>
+          <div style={{ fontSize: 76, lineHeight: 1.08, ...display, letterSpacing: "-0.01em", display: "flex", maxWidth: 1040 }}>{og.headline}</div>
           <div style={{ fontSize: 30, lineHeight: 1.3, opacity: 0.85, display: "flex", maxWidth: 980 }}>{og.sub}</div>
         </div>
         <div style={{ fontSize: 24, opacity: 0.7, display: "flex" }}>Concept demo with sample data · Rose Revenue</div>
