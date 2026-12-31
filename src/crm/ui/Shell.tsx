@@ -19,7 +19,10 @@ export function Shell({ user, here, children }: { user: CrmUser; here: string; c
           <form action={logout}><button className="c-btn" data-plain>Sign out</button></form>
         </div>
       </div>
-      <main id="main" className="c-main">{children}</main>
+      <main id="main" className="c-main">
+        {children}
+        {user.isAdmin && here !== "/crm/bot" ? <p style={{ marginTop: 28 }}><Link className="c-link" href="/crm/bot">Grok Bot access</Link></p> : null}
+      </main>
     </>
   );
 }

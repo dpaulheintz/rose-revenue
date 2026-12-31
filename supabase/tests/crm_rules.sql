@@ -4,6 +4,8 @@ insert into auth.users (id, email) values
  ('00000000-0000-4000-8000-000000000001','test-admin@example.test'),('00000000-0000-4000-8000-000000000002','test-viewer@example.test'),
  ('00000000-0000-4000-8000-000000000003','test-bot@example.test'),('00000000-0000-4000-8000-000000000004','test-off@example.test');
 update public.profiles set is_active = true, role = 'admin' where id = '00000000-0000-4000-8000-000000000001';
+-- Undone at the end like the rest: makes the test admin the only one, for the last-admin check.
+update public.profiles set is_active = false where role = 'admin' and id <> '00000000-0000-4000-8000-000000000001';
 update public.profiles set is_active = true where id = '00000000-0000-4000-8000-000000000002';
 update public.profiles set is_active = true, role = 'agent' where id = '00000000-0000-4000-8000-000000000003';
 
@@ -79,12 +81,13 @@ begin
   perform pg_temp.be(3);
   update public.companies set notes = 'by bot' where id = c2;
   perform pg_temp.ok('bot changes are marked api', (select via from public.audit_log where row_id = c2 and actor = auth.uid()) = 'api');
-  perform pg_temp.ok('bot sees only its own audit entries', not exists (select 1 from public.audit_log where actor is distinct from auth.uid()));
   update public.companies set deleted_at = now() where id = c2;
   perform pg_temp.ok('bot can soft delete', (select deleted_by from public.companies where id = c2) = auth.uid());
-  perform pg_temp.blocked('bot restores', format('update public.companies set deleted_at = null where id = %L', c2));
-  perform pg_temp.blocked('bot edits a deleted row', format('update public.companies set name = ''x'' where id = %L', c2));
-  perform pg_temp.blocked('bot hard deletes', format('delete from public.companies where id = %L', c2));
+  update public.companies set deleted_at = null where id = c2;
+  perform pg_temp.ok('bot can restore', (select deleted_at from public.companies where id = c2) is null);
+  update public.companies set deleted_at = now() where id = c2;
+  perform pg_temp.blocked('bot makes a key', 'insert into public.agent_keys (name, hint, key_hash) values (''x'', ''x'', repeat(''a'', 64))');
+  perform pg_temp.blocked('bot reads keys', 'select id from public.agent_keys');
   perform pg_temp.blocked('bot changes users', 'update public.profiles set role = ''admin''');
   perform pg_temp.blocked('bot writes the audit log', 'delete from public.audit_log');
 

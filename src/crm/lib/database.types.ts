@@ -126,6 +126,64 @@ export type Database = {
           },
         ]
       }
+      agent_keys: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          hint: string
+          id: string
+          key_hash: string
+          last_used_at: string | null
+          name: string
+          profile_id: string
+          revoked_at: string | null
+          window_count: number
+          window_start: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          hint: string
+          id?: string
+          key_hash: string
+          last_used_at?: string | null
+          name: string
+          profile_id?: string
+          revoked_at?: string | null
+          window_count?: number
+          window_start?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          hint?: string
+          id?: string
+          key_hash?: string
+          last_used_at?: string | null
+          name?: string
+          profile_id?: string
+          revoked_at?: string | null
+          window_count?: number
+          window_start?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "agent_keys_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "agent_keys_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       audit_log: {
         Row: {
           action: string
@@ -474,6 +532,15 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      agent_api: {
+        Args: {
+          p_action: string
+          p_args?: Json
+          p_idempotency?: string
+          p_key: string
+        }
+        Returns: Json
+      }
       log_activity: {
         Args: {
           p_company: string
