@@ -12,7 +12,7 @@ import Tour from "./_components/Tour";
 const CARE = ["missed follow-ups", "late invoices", "double entry", "messy schedules", "too many logins"];
 const CHECKS = ["Free 15-minute call", "One fixed price", "You own it"];
 
-export default function Newtest2() {
+export default function Home() {
   return (
     <>
       <Motion />

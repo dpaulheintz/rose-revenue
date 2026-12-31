@@ -1,4 +1,4 @@
-/* /newtest2 only. Everything is scoped to .n2; the colours are the site's own tokens. */
+/* The homepage only. Everything is scoped to .n2; the colours are the site's own tokens. */
 html:has(.n2) { scroll-behavior: auto; scroll-padding-bottom: 0; background: #0b0713; }
 html:has(.n2) .grain-overlay { display: none; }
 
